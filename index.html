@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Bio Formatter</title>
+</head>
+<body>
+
+    <h1>Student Bio Formatter</h1>
+
+    <div>
+        <label for="studentName">Student Full Name:</label><br>
+        <input type="text" id="studentName" placeholder="Muhammad Bilal Raza" size="30"><br><br>
+    </div>
+
+    <div>
+        <label for="city">City:</label><br>
+        <input type="text" id="city" placeholder="KARACHI"><br><br>
+    </div>
+
+    <div>
+        <label for="intro">Short Introduction:</label><br>
+        <textarea id="intro" rows="4" cols="40" placeholder="I am a student. Every student should practice JavaScript."></textarea><br><br>
+    </div>
+
+    <button id="formatBtn">Format Information</button>
+    <button id="checkBtn">Check Name</button>
+
+    <hr>
+
+    <h3>Formatted Output:</h3>
+    <div id="outputArea">
+        <p>Fill out the form and click a button to see results.</p>
+    </div>
+
+    <script>
+        // DOM Element Selectors
+        const studentNameInput = document.getElementById('studentName');
+        const cityInput = document.getElementById('city');
+        const introInput = document.getElementById('intro');
+        const formatBtn = document.getElementById('formatBtn');
+        const checkBtn = document.getElementById('checkBtn');
+        const outputArea = document.getElementById('outputArea');
+
+        // Format Information Event
+        formatBtn.addEventListener('click', () => {
+            const rawName = studentNameInput.value;
+            const rawCity = cityInput.value;
+            const rawIntro = introInput.value;
+
+            // 1. trim() - Remove leading and trailing spaces
+            const cleanName = rawName.trim();
+
+            // 2. length - Get character length
+            const nameLength = cleanName.length;
+
+            // 3. slice() - Extract first name
+            let firstName = "";
+            const firstSpaceIndex = cleanName.indexOf(" ");
+            if (firstSpaceIndex !== -1) {
+                firstName = cleanName.slice(0, firstSpaceIndex);
+            } else {
+                firstName = cleanName; 
+            }
+
+            // 4. toUpperCase() - Convert full clean name to UPPERCASE
+            const upperName = cleanName.toUpperCase();
+
+            // 5. toLowerCase() - Convert city to lowercase
+            const lowerCity = rawCity.toLowerCase();
+
+            // 6. replaceAll() - Replace "student" with "developer"
+            const updatedIntro = rawIntro.replaceAll("student", "developer");
+
+            // 7. substring() - Show first 20 characters of updated introduction
+            const shortIntro = updatedIntro.substring(0, 20);
+
+            // Render Output
+            outputArea.innerHTML = `
+                <p><strong>Clean Name:</strong><br>${cleanName}</p>
+                <p><strong>Name Length:</strong><br>${nameLength}</p>
+                <p><strong>First Name:</strong><br>${firstName}</p>
+                <p><strong>Uppercase Name:</strong><br>${upperName}</p>
+                <p><strong>City:</strong><br>${lowerCity}</p>
+                <p><strong>Updated Introduction:</strong><br>${updatedIntro}</p>
+                <p><strong>First 20 Characters:</strong><br>${shortIntro}</p>
+            `;
+        });
+
+        // "Check Name" Event (Bonus Challenge)
+        checkBtn.addEventListener('click', () => {
+            const rawName = studentNameInput.value;
+            const cleanName = rawName.trim();
+
+            // indexOf() - Look for "Bilal"
+            const indexResult = cleanName.indexOf("Bilal");
+
+            if (indexResult !== -1) {
+                outputArea.innerHTML = `<p><strong>Result:</strong><br>Bilal is present in the name.</p>`;
+            } else {
+                outputArea.innerHTML = `<p><strong>Result:</strong><br>Bilal is not present.</p>`;
+            }
+        });
+    </script>
+
+</body>
+</html>
